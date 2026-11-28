@@ -39,23 +39,35 @@
 
   const UI_STRINGS = {
     ar: {
-      pageTitle: "د. محمد شادي — الطبيب النفسي وحجز المواعيد",
+      pageTitle: "د. محمد شادي — طبيب مقيم بالطب النفسي وحجز المواعيد",
       linksPageTitle: "روابط د. محمد شادي — حجز المواعيد والسوشيال ميديا",
       langToggle: "EN",
       navHome: "الرئيسية",
       navAbout: "عنّي",
+      navConditions: "الحالات",
       navServices: "الخدمات",
       navBook: "حجز موعد",
-      navArticles: "مقالات التوعية",
+      navFaq: "الأسئلة الشائعة",
+      navArticles: "مقالات",
       navLinks: "روابطي",
       navContact: "تواصل معي",
       ctaBook: "احجز موعدك الآن",
       ctaWhatsapp: "تواصل عبر واتساب",
-      aboutBadge: "عن الطبيب",
-      aboutHeading: "نبذة عن د. محمد شادي",
-      aboutSub: "رعاية نفسية علمية هادئة تحترم إنسانيتك وخصوصيتك الكاملة.",
-      qualTitle: "المؤهلات والخبرة الإكلينيكية",
-      approachTitle: "المنهج العلاجي ومجالات الاهتمام",
+      aboutBadge: "السيرة المهنية والاعتمادات",
+      aboutHeading: "د. محمد ممدوح أبو شادي",
+      aboutSub: "رعاية نفسية علمية هادئة داخل العيادات الخارجية لمستشفى دار الإسكندرية للاستشفاء — بشفافية وخصوصية كاملة.",
+      qualTitle: "المؤهلات والترخيص الطبي والتدريب الدولي",
+      approachTitle: "الخبرة الإكلينيكية والجوائز العلمية",
+      membershipsTitle: "العضويات العلمية والمهنية الدولية",
+      conditionsBadge: "مجالات التقييم والمتابعة",
+      conditionsHeading: "ما الحالات التي نساعد في تقييمها ومتابعتها؟",
+      conditionsSub: "تقييم إكلينيكي دقيق وخطط متابعة منظمة تحت الإشراف الاستشاري وفق المعايير العالمية.",
+      stepsBadge: "تجربة المريض",
+      stepsHeading: "ماذا يحدث في أول جلسة (٦٠ دقيقة)؟",
+      stepsSub: "لإزالة أي قلق أو تردد قبل الزيارة الأولى — إليك ما يمكنك توقعه خطوة بخطوة.",
+      faqBadge: "أسئلة تهمك قبل الحجز",
+      faqHeading: "أسئلة يطرحها المرضى قبل أول زيارة",
+      faqSub: "إجابات واضحة وصريحة حول السرية، الأدوية، الجلسات الأونلاين، وحالات الطوارئ.",
       servicesBadge: "الخدمات العلاجية",
       servicesHeading: "كيف يمكنني مساعدتك؟",
       servicesSub: "خيارات مرنة بين الحضور بالعيادة أو الاستشارة الأونلاين السرية.",
@@ -115,23 +127,35 @@
       ltEmergency: "للحالات الطارئة فقط:",
     },
     en: {
-      pageTitle: "Dr. Mohamed Shady — Psychiatrist & Appointments",
+      pageTitle: "Dr. Mohamed Shady — Psychiatry Resident & Appointments",
       linksPageTitle: "Dr. Mohamed Shady — Links & Appointments",
       langToggle: "عربي",
       navHome: "Home",
       navAbout: "About",
+      navConditions: "Focus Areas",
       navServices: "Services",
       navBook: "Book Now",
+      navFaq: "FAQ",
       navArticles: "Articles",
       navLinks: "Links",
       navContact: "Contact",
       ctaBook: "Book an Appointment",
       ctaWhatsapp: "WhatsApp Help Desk",
-      aboutBadge: "About",
-      aboutHeading: "Meet Dr. Mohamed Shady",
-      aboutSub: "Calm, evidence-based psychiatric care centered on dignity and confidentiality.",
-      qualTitle: "Qualifications & Clinical Experience",
-      approachTitle: "Therapeutic Approach & Focus",
+      aboutBadge: "Credentials & Clinical Background",
+      aboutHeading: "Dr. Mohamed Mamdouh Aboshady, M.B., B.Ch.",
+      aboutSub: "Calm, evidence-based psychiatric care within Dar El-Esteshfaa Psychiatric Hospital's outpatient clinic — grounded in confidentiality and clinical clarity.",
+      qualTitle: "Qualifications, Licensure & International Training",
+      approachTitle: "Clinical Experience & Academic Awards",
+      membershipsTitle: "International Professional Memberships",
+      conditionsBadge: "Clinical Focus Areas",
+      conditionsHeading: "Conditions Assessed & Followed",
+      conditionsSub: "Structured clinical assessment and follow-up under consultant oversight using DSM-5 and ICD-11 standards.",
+      stepsBadge: "Patient Experience",
+      stepsHeading: "What Happens in Your First 60-Minute Visit?",
+      stepsSub: "Demystifying your first psychiatric appointment so you know exactly what to expect.",
+      faqBadge: "Common Questions",
+      faqHeading: "Frequently Asked Questions",
+      faqSub: "Honest, clear answers about confidentiality, medication, online sessions, and emergencies.",
       servicesBadge: "Clinical Services",
       servicesHeading: "How I Can Help",
       servicesSub: "Flexible care options: in-person outpatient visits or confidential online consultations.",
@@ -243,24 +267,91 @@
     setText("lt-clinic-line", isAr ? cfg.clinic.hospitalAr : cfg.clinic.hospitalEn);
 
     // Dynamic lists & cards
+    renderTrustHighlights(isAr);
     renderCredentials(isAr);
+    renderConditions(isAr);
     renderServices(isAr);
+    renderFirstVisitSteps(isAr);
+    renderFaqs(isAr);
     renderArticles(isAr, t);
     renderSocialCards(isAr);
     renderLinktreeStack(isAr, t);
   }
 
+  function renderTrustHighlights(isAr) {
+    const grid = document.getElementById("trust-grid");
+    if (!grid || !cfg.trustHighlights) return;
+    grid.innerHTML = cfg.trustHighlights
+      .map(
+        (item) => `
+      <div class="trust-card">
+        <span class="trust-badge">${isAr ? item.badgeAr : item.badgeEn}</span>
+        <strong>${isAr ? item.titleAr : item.titleEn}</strong>
+        <span>${isAr ? item.subAr : item.subEn}</span>
+      </div>`
+      )
+      .join("");
+  }
+
   function renderCredentials(isAr) {
     const qualList = document.getElementById("qual-list");
     const approachList = document.getElementById("approach-list");
+    const memPills = document.getElementById("membership-pills");
     if (qualList) {
       const items = isAr ? cfg.credentials.qualificationsAr : cfg.credentials.qualificationsEn;
       qualList.innerHTML = items.map((item) => `<li>${ICONS.check}<span>${item}</span></li>`).join("");
     }
     if (approachList) {
-      const items = isAr ? cfg.credentials.approachAr : cfg.credentials.approachEn;
+      const items = isAr ? cfg.credentials.experienceAr : cfg.credentials.experienceEn;
       approachList.innerHTML = items.map((item) => `<li>${ICONS.check}<span>${item}</span></li>`).join("");
     }
+    if (memPills && cfg.credentials.membershipsAr) {
+      const items = isAr ? cfg.credentials.membershipsAr : cfg.credentials.membershipsEn;
+      memPills.innerHTML = items.map((m) => `<span class="membership-pill">${m}</span>`).join("");
+    }
+  }
+
+  function renderConditions(isAr) {
+    const grid = document.getElementById("conditions-grid");
+    if (!grid || !cfg.conditions) return;
+    grid.innerHTML = cfg.conditions
+      .map(
+        (c) => `
+      <article class="condition-card">
+        <h3>${isAr ? c.titleAr : c.titleEn}</h3>
+        <p>${isAr ? c.descAr : c.descEn}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderFirstVisitSteps(isAr) {
+    const grid = document.getElementById("steps-grid");
+    if (!grid || !cfg.firstVisitSteps) return;
+    grid.innerHTML = cfg.firstVisitSteps
+      .map(
+        (st) => `
+      <article class="step-card">
+        <span class="step-num">${isAr ? st.step : st.stepEn}</span>
+        <h3>${isAr ? st.titleAr : st.titleEn}</h3>
+        <p>${isAr ? st.descAr : st.descEn}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  function renderFaqs(isAr) {
+    const list = document.getElementById("faq-list");
+    if (!list || !cfg.faqs) return;
+    list.innerHTML = cfg.faqs
+      .map(
+        (f, idx) => `
+      <details class="faq-item"${idx === 0 ? " open" : ""}>
+        <summary>${isAr ? f.qAr : f.qEn}</summary>
+        <p class="faq-answer">${isAr ? f.aAr : f.aEn}</p>
+      </details>`
+      )
+      .join("");
   }
 
   function renderServices(isAr) {

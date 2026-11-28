@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>د. محمد شادي — الطبيب النفسي وحجز المواعيد</title>
+  <title>د. محمد شادي — طبيب مقيم بالطب النفسي وحجز المواعيد</title>
   <meta
     name="description"
-    content="الموقع الرسمي لعيادة د. محمد شادي للطب النفسي والعلاج النفسي — حجز مواعيد حضوري في مستشفى دار الإسكندرية للاستشفاء وأونلاين عبر Google Meet."
+    content="الموقع الرسمي لدكتور محمد ممدوح أبو شادي (د. محمد شادي)، طبيب مقيم بالطب النفسي بمستشفى دار الإسكندرية للاستشفاء — حجز مواعيد العيادات الخارجية والاستشارات الأونلاين السرية."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,11 +35,12 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="#hero" data-i18n="navHome">الرئيسية</a></li>
           <li><a href="#about" data-i18n="navAbout">عنّي</a></li>
+          <li><a href="#conditions" data-i18n="navConditions">الحالات</a></li>
           <li><a href="#services" data-i18n="navServices">الخدمات</a></li>
           <li><a href="#appointments" data-i18n="navBook">حجز موعد</a></li>
-          <li><a href="#articles" data-i18n="navArticles">مقالات التوعية</a></li>
+          <li><a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a></li>
+          <li><a href="#articles" data-i18n="navArticles">مقالات</a></li>
           <li><a href="#links" data-i18n="navLinks">روابطي</a></li>
-          <li><a href="#contact" data-i18n="navContact">تواصل معي</a></li>
         </ul>
       </nav>
 
@@ -113,9 +114,16 @@
 
         <div class="hero-portrait-wrap">
           <div class="hero-portrait-frame">
-            <img class="js-doctor-photo" src="assets/doctor-placeholder.svg" alt="د. محمد شادي" />
+            <img class="js-doctor-photo" src="assets/doctor-photo.jpg" alt="د. محمد شادي" />
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== Verified Trust Highlights Strip ==================== -->
+    <section class="trust-strip" aria-label="Verified Credentials">
+      <div class="container">
+        <div class="trust-grid" id="trust-grid"></div>
       </div>
     </section>
 
@@ -123,8 +131,8 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge" data-i18n="aboutBadge">عن الطبيب</span>
-          <h2 data-i18n="aboutHeading">نبذة عن د. محمد شادي</h2>
+          <span class="section-badge" data-i18n="aboutBadge">السيرة المهنية والاعتمادات</span>
+          <h2 data-i18n="aboutHeading">د. محمد ممدوح أبو شادي</h2>
           <p data-i18n="aboutSub"></p>
         </div>
 
@@ -137,7 +145,7 @@
                   <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                 </svg>
               </span>
-              <h3 data-i18n="qualTitle">المؤهلات والخبرة الإكلينيكية</h3>
+              <h3 data-i18n="qualTitle">المؤهلات والترخيص الطبي والتدريب الدولي</h3>
             </div>
             <ul class="check-list" id="qual-list"></ul>
           </div>
@@ -151,16 +159,34 @@
                   <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
                 </svg>
               </span>
-              <h3 data-i18n="approachTitle">المنهج العلاجي ومجالات الاهتمام</h3>
+              <h3 data-i18n="approachTitle">الخبرة الإكلينيكية والجوائز العلمية</h3>
             </div>
             <ul class="check-list" id="approach-list"></ul>
           </div>
         </div>
+
+        <div class="memberships-box">
+          <h3 data-i18n="membershipsTitle">العضويات العلمية والمهنية الدولية</h3>
+          <div class="membership-pills" id="membership-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Clinical Focus Areas / Conditions ==================== -->
+    <section class="section section-alt" id="conditions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="conditionsBadge">مجالات التقييم والمتابعة</span>
+          <h2 data-i18n="conditionsHeading">ما الحالات التي نساعد في تقييمها ومتابعتها؟</h2>
+          <p data-i18n="conditionsSub"></p>
+        </div>
+
+        <div class="conditions-grid" id="conditions-grid"></div>
       </div>
     </section>
 
     <!-- ==================== Clinical Services ==================== -->
-    <section class="section section-alt" id="services">
+    <section class="section" id="services">
       <div class="container">
         <div class="section-header">
           <span class="section-badge" data-i18n="servicesBadge">الخدمات العلاجية</span>
@@ -169,6 +195,19 @@
         </div>
 
         <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== What Happens in Your First Visit ==================== -->
+    <section class="section section-alt" id="first-visit">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="stepsBadge">تجربة المريض</span>
+          <h2 data-i18n="stepsHeading">ماذا يحدث في أول جلسة (٦٠ دقيقة)؟</h2>
+          <p data-i18n="stepsSub"></p>
+        </div>
+
+        <div class="steps-grid" id="steps-grid"></div>
       </div>
     </section>
 
@@ -252,6 +291,19 @@
             <span data-i18n="ctaWhatsapp">تواصل عبر واتساب</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== Patient FAQ ==================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="faqBadge">أسئلة تهمك قبل الحجز</span>
+          <h2 data-i18n="faqHeading">أسئلة يطرحها المرضى قبل أول زيارة</h2>
+          <p data-i18n="faqSub"></p>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
       </div>
     </section>
 
